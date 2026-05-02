@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brick Code Quest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="viewHome" class="view view-home">
+  <div class="home-inner">
+    <h1 class="home-title">Brick Code Quest</h1>
+    <p class="home-sub">Learn JS or Python — quizzes, code checks, reach the gem.</p>
+    <div class="quest-map" aria-label="Quest steps">
+      <div class="map-path">
+        <div class="map-brick map-start"><span>1</span><small>Start</small></div>
+        <div class="map-connector"></div>
+        <div class="map-brick"><span>2</span><small>3 quizzes</small></div>
+        <div class="map-connector"></div>
+        <div class="map-brick"><span>3</span><small>Move</small></div>
+        <div class="map-connector"></div>
+        <div class="map-brick"><span>4</span><small>Code check</small></div>
+        <div class="map-connector"></div>
+        <div class="map-brick map-end"><span>★</span><small>Gem</small></div>
+      </div>
+    </div>
+    <button type="button" class="btn-start" id="btnStart">Start playing</button>
+  </div>
+</section>
+
+<section id="viewPick" class="view view-pick" hidden>
+  <div class="pick-inner">
+    <h2 class="pick-title">Choose your agent</h2>
+    <p class="pick-hint">Tap a hero — then enter the maze.</p>
+    <div class="agent-row" id="agentRow">
+      <button type="button" class="agent-card" data-agent="0" aria-pressed="false">
+        <span class="agent-sprite" data-img="agent1.png"></span>
+        <span class="agent-name">Storm Hawk</span>
+      </button>
+      <button type="button" class="agent-card" data-agent="1" aria-pressed="false">
+        <span class="agent-sprite" data-img="agent2.png"></span>
+        <span class="agent-name">Frost Raider</span>
+      </button>
+      <button type="button" class="agent-card" data-agent="2" aria-pressed="false">
+        <span class="agent-sprite" data-img="agent3.png"></span>
+        <span class="agent-name">Nova Guard</span>
+      </button>
+      <button type="button" class="agent-card" data-agent="3" aria-pressed="false">
+        <span class="agent-sprite" data-img="agent4.png"></span>
+        <span class="agent-name">Blaze Warden</span>
+      </button>
+    </div>
+    <div class="pick-actions">
+      <button type="button" class="btn-back" id="btnPickBack">← Home</button>
+      <button type="button" class="btn-play" id="btnPlay" disabled>Enter game</button>
+    </div>
+  </div>
+</section>
+
+<main id="viewGame" class="view-game" hidden>
+<section class="stage">
+<div class="topnav">
+  <button type="button" class="navbtn" id="navHome">← Home</button>
+  <button type="button" class="navbtn" id="navAgent">Change agent</button>
+  <button type="button" class="navbtn" id="navMode">Show all</button>
+</div>
+<h2>Brick Code Quest</h2>
+<p class="tagline">🧱 Quiz · Code · Reach the gem!</p>
+<p class="hints">Help your agent reach the shiny brick! 3 quick quizzes → 1 step each → then finish the path. Code check every 3 steps.</p>
+<div id="goals"><span id="g1">○ Gem</span> <span id="g2">○ Safe</span></div>
+<div id="board"></div>
+</section>
+<section class="codepan">
+<select id="lang"><option value="js">JavaScript</option><option value="py">Python</option></select>
+<label class="editor-label">Lines <textarea id="code" spellcheck="false"></textarea></label>
+<div class="run-row">
+<button type="button" id="run">Run</button>
+<button type="button" id="pageRetry" class="btn-retry">Try again</button>
+</div>
+<pre id="help"></pre>
+<div id="mask" aria-hidden="true">
+<div id="quizbox">
+<button type="button" id="quizclose" aria-label="Close quiz" title="Close">×</button>
+<p id="quizstep"></p>
+<p id="qtext"></p>
+<div id="choices"></div>
+<button type="button" id="qok">Check</button>
+<p id="qmsg"></p>
+</div>
+</div>
+<div id="losemask">
+<div id="losebox">
+<p id="loseemoji">💀</p>
+<p id="losetext">You lost!</p>
+<button type="button" id="loserestart">Try again</button>
+</div>
+</div>
+<div id="winmask">
+<div id="winbox">
+<p id="winemoji">🏆</p>
+<p id="wintext">You win!</p>
+<p class="winsub">You reached the golden brick!</p>
+<button type="button" id="winrestart">Try again</button>
+</div>
+</div>
+<div id="dashmask" aria-hidden="true">
+<div id="dashbox">
+<button type="button" id="dashclose" aria-label="Close dashboard" title="Close">×</button>
+<p id="dashTitle"></p>
+<p id="dashTotals"></p>
+<div id="dashList"></div>
+</div>
+</div>
+<div id="codemask" aria-hidden="true">
+<div id="codequizbox">
+<p class="codequiz-title">Code check</p>
+<p id="codeprompt"></p>
+<textarea id="codeanswer" spellcheck="false" rows="4"></textarea>
+<button type="button" id="codecheck">Check code</button>
+<p id="codemsg"></p>
+<pre id="codereveal" hidden></pre>
+</div>
+</div>
+</section>
+</main>
+<button type="button" id="feedbackBtn" aria-label="Open feedback form">Feedback</button>
+<div id="feedbackMask" aria-hidden="true">
+  <div id="feedbackBox">
+    <button type="button" id="feedbackClose" aria-label="Close feedback form" title="Close">×</button>
+    <p class="fb-title">Feedback</p>
+    <label class="fb-label">Repport for an error, tell us about your experience
+      <textarea id="fbError" rows="4" placeholder="Write here..."></textarea>
+    </label>
+    <fieldset id="fbIdeas">
+      <legend>What do you want to add?</legend>
+      <label><input type="checkbox" value="Another language" id="fbOptLang"> Another language</label>
+      <div class="fb-extra" id="fbLangExtra" hidden>
+        <label class="fb-sub">Which language?
+          <input type="text" id="fbLangText" placeholder="Example: C++, Java, Go...">
+        </label>
+      </div>
+      <label><input type="checkbox" value="Another agent" id="fbOptAgent"> Another agent</label>
+      <div class="fb-extra" id="fbAgentExtra" hidden>
+        <label class="fb-sub">Agent image URL or idea
+          <input type="text" id="fbAgentUrl" placeholder="https://... or describe the new agent image">
+        </label>
+      </div>
+      <label><input type="checkbox" value="New functions" id="fbOptFunc"> New functions not mentioned</label>
+      <div class="fb-extra" id="fbFuncExtra" hidden>
+        <label class="fb-sub">Which function?
+          <input type="text" id="fbFuncText" placeholder="Example: save progress, timer, hint button...">
+        </label>
+      </div>
+      <label><input type="checkbox" value="Other" id="fbOptOther"> Other</label>
+      <div class="fb-extra" id="fbOtherExtra" hidden>
+        <label class="fb-sub">Tell us more
+          <input type="text" id="fbOtherText" placeholder="Write your other suggestion...">
+        </label>
+      </div>
+    </fieldset>
+    <button type="button" id="feedbackSend">Send feedback</button>
+    <p id="feedbackMsg"></p>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
